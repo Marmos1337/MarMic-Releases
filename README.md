@@ -1,36 +1,31 @@
 # MarMic Releases
 
-Official MarMic website: [https://mic.marhub.ru/](https://mic.marhub.ru/)
+Здесь лежат готовые программы: [MarMic](https://mic.marhub.ru/) для Windows и Mac, а также MarHub. Исходного кода тут нет.
 
-Stable Desktop artifacts are published as versioned releases.
+MarMic: голосовые каналы, сообщения и звонки. Свой сервер ставится отдельно: [MarMic-Server](https://github.com/Marmos1337/MarMic-Server).
 
-The fixed `desktop-recovery-v1` prerelease contains only a short-lived,
-Ed25519-signed emergency compatibility manifest. It does not change the
-stable/latest application release. The signing private key exists only as a
-GitHub Actions secret; Desktop packages receive only its public key.
+Скачивать проще с сайта: [mic.marhub.ru/download](https://mic.marhub.ru/download).
 
-Public Windows update artifacts for MarMic Desktop. Source code is maintained separately.
+## Windows
 
-## Windows 0.18.0 — Русский
+1. Скачайте `MarMic_<версия>_x64-setup.exe` и откройте его.
+2. У установщика нет коммерческой подписи, поэтому Windows может показать «Windows защитил ваш компьютер». Нажмите «Подробнее», затем «Выполнить в любом случае».
+3. Дождитесь конца установки. Ярлык появится на рабочем столе и в «Пуске».
 
-Установщик распространяется без коммерческой Authenticode-подписи:
-**NOT SIGNED — INTENTIONAL**. Windows может показать предупреждение
-SmartScreen/неизвестного издателя; Smart App Control или политика организации
-могут запретить запуск. Скачивайте только с официальной страницы или этого
-GitHub Release и сверяйте SHA-256 из `SHA256SUMS.txt` и release notes.
+## Mac
 
-Ed25519-подпись MarMic защищает обновления и проверяется клиентом 0.18.0 и новее.
-Она не заменяет Authenticode и не делает первую ручную установку доверенной
-для Windows. Рядом с installer публикуется подписанный update companion.
+Только Mac на Apple Silicon.
 
-## Windows 0.18.0 — English
+1. Скачайте `MarMic_<версия>_aarch64.dmg` и откройте его.
+2. Перетащите MarMic в «Программы».
+3. У программы нет подписи Apple. В первый раз нажмите по ней правой кнопкой, выберите «Открыть» и ещё раз «Открыть». Если macOS не пускает: «Системные настройки» → «Конфиденциальность и безопасность» → «Всё равно открыть».
 
-The installer is distributed without a commercial Authenticode signature:
-**NOT SIGNED — INTENTIONAL**. Windows may display a SmartScreen/unknown-publisher
-warning; Smart App Control or an organization policy may block execution.
-Download only from the official website or this GitHub Release and compare the
-SHA-256 published in `SHA256SUMS.txt` and the release notes.
+## Обновления
 
-MarMic's Ed25519 signature protects updates and is verified by clients 0.18.0
-and later. It does not replace Authenticode or make the first manual installation
-trusted by Windows. A signed update companion is published beside the installer.
+MarMic проверяет обновления после запуска и каждые 6 часов и скачивает новую версию в фоне (не во время звонка). Ставится она только по вашему согласию: «Перезапустить». Пакеты обновлений подписаны, программа проверяет подпись.
+
+Если стоит старая MarMic 0.22.4 или раньше, скачайте новую с сайта. Она ставится рядом со старой, войти нужно один раз.
+
+## Служебное
+
+Релиз `tauri-latest` — канал обновлений, `desktop-recovery-v1` и файлы `*.json` у старых релизов нужны старым версиям. Качать их вручную не нужно.
